@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InsanePrison — Official Documentation</title>
+  <meta name="description" content="Official technical documentation for InsanePrison by MrDriz_. Omni-Pickaxe, 22 Enchantments, Vault-synced AutoSell, Multi-Currency Economy, Placeholders, and Java API." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menuBtn" class="menu-btn" aria-label="Menu">☰</button>
+      <a class="brand" href="#overview">
+        <span class="brand-mark">IP</span>
+        <span>InsanePrison</span>
+      </a>
+      <span class="ver">v1.0.0-BETA</span>
+    </div>
+
+    <div class="search-wrap">
+      <input id="searchInput" type="search" placeholder="Filter commands, enchants, placeholders..." aria-label="Search" />
+      <span class="kbd">Ctrl K</span>
+    </div>
+
+    <div class="topbar-right">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="active" data-lang="en">EN</button>
+        <button type="button" data-lang="es">ES</button>
+      </div>
+      <a class="top-link" href="https://discord.com/invite/b9wjUf9HTH" target="_blank" rel="noopener">Discord</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Left Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="nav-section">
+        <div class="nav-heading">Getting Started</div>
+        <a class="nav-item active" href="#overview">Overview</a>
+        <a class="nav-item" href="#installation">Installation</a>
+        <a class="nav-item" href="#media">Screenshots &amp; Clips</a>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-heading">Modules</div>
+        <a class="nav-item" href="#pickaxe">Omni-Pickaxe &amp; Skins</a>
+        <a class="nav-item" href="#enchants">Enchantments <span class="nav-count">22</span></a>
+        <a class="nav-item" href="#autosell">AutoSell &amp; SellAll</a>
+        <a class="nav-item" href="#economy">Currencies &amp; Vault</a>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-heading">Reference</div>
+        <a class="nav-item" href="#commands">Commands &amp; Permissions</a>
+        <a class="nav-item" href="#placeholders">PlaceholderAPI</a>
+        <a class="nav-item" href="#configs">Configuration Files</a>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-heading">Developers</div>
+        <a class="nav-item" href="#api">Java API &amp; Addons</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="doc-main">
+      <!-- OVERVIEW -->
+      <section id="overview" class="doc-section">
+        <div class="doc-meta">
+          <span>MC 1.8.8 – 1.21.4+</span>
+          <span>Spigot / Paper / Purpur</span>
+          <span>Java 8+</span>
+          <span>Author: MrDriz_</span>
+        </div>
+        <h1 data-i18n="title">InsanePrison Documentation</h1>
+        <p class="intro" data-i18n="intro">
+          Technical reference for InsanePrison — modular OP Prison Core for Spigot, Paper, and Purpur (1.8.8 to 1.21.4+).
+          Covers installation, Omni-Pickaxe, 22 custom enchantments, Vault-synced AutoSell, YAML configuration, placeholders, and the Java API.
+        </p>
+
+        <div class="spec-grid">
+          <div class="spec-cell">
+            <div class="spec-k">Compatibility</div>
+            <div class="spec-v">1.8.8 – 1.21.4+</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-k">Built-In Enchants</div>
+            <div class="spec-v">22 (3 Mythic 3D)</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-k">Storage</div>
+            <div class="spec-v">Async SQLite WAL</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-k">Economy</div>
+            <div class="spec-v">Vault + Internal</div>
+          </div>
+        </div>
+
+        <ul class="clean-list">
+          <li><strong>3D Display Renderer:</strong> Client-interpolated <code>BlockDisplay</code> rigs on 1.19.4+ (60–240 FPS) with automatic <code>ArmorStand</code> fallback on 1.8.8–1.19.3.</li>
+          <li><strong>Mine Safety:</strong> Every AOE enchant checks <code>WorldGuard</code> build flags and ray-walks 3D Bedrock/Barrier walls so blasts never escape mines.</li>
+          <li><strong>Zero-Hardcode YAML:</strong> Messages, menus, currencies, sell prices, leveling formulas, and enchant curves live in clean modular YAML files.</li>
+        </ul>
+      </section>
+
+      <!-- INSTALLATION -->
+      <section id="installation" class="doc-section">
+        <h2 data-i18n="h_install">Installation &amp; Requirements</h2>
+        <p>Drop <code>InsanePrison.jar</code> into your server's <code>plugins/</code> folder and start the server. All default configuration files and the SQLite database are generated automatically.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Dependency</th><th>Type</th><th>Integration</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Vault</strong> + Economy (EssentialsX, CMI…)</td><td>Optional (Recommended)</td><td>Default backend for <code>money</code> currency (auto-falls back to internal SQLite if absent)</td></tr>
+              <tr><td><strong>PlaceholderAPI</strong></td><td>Optional</td><td>Registers <code>%insaneprison_*%</code> placeholders and hot-refreshes on <code>/ip reload</code></td></tr>
+              <tr><td><strong>WorldGuard</strong></td><td>Optional</td><td>Region containment for all AOE and Mythic destructive enchantments</td></tr>
+              <tr><td><strong>LuckPerms</strong></td><td>Optional</td><td>Permission-based AutoSell access, VIP sell boosters, and pickaxe skin unlocks</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note">
+          <div class="note-title">Safe Config Updates</div>
+          Existing YAML files are never overwritten on updates. Missing keys automatically resolve from bundled JAR defaults without stripping your comments.
+        </div>
+      </section>
+
+      <!-- OMNI-PICKAXE -->
+      <section id="pickaxe" class="doc-section">
+        <h2 data-i18n="h_pickaxe">Omni-Pickaxe &amp; Skins</h2>
+        <p>Players receive a soulbound, unbreakable Omni-Pickaxe tracked via PersistentDataContainer on 1.14+ (and legacy metadata on 1.8.8–1.13). Right-clicking the pickaxe or running <code>/pickaxe</code> opens the 54-slot Hub GUI.</p>
+        <ul class="clean-list">
+          <li><strong>4 Categorized Rows:</strong> Passives &amp; Utility, Economy &amp; Rewards, Destructive &amp; Mythic, and Special &amp; Addons — never mixed into a flat list.</li>
+          <li><strong>Bulk Upgrades:</strong> Cycle between <code>+1</code>, <code>+5</code>, <code>+10</code>, <code>+25</code>, <code>+100</code>, and <code>MAX</code> affordable upgrades directly in the dock.</li>
+          <li><strong>Hold-Pickaxe Passives:</strong> Haste, Speed, Jump Boost, Night Vision, and Saturation apply continuously while holding the pickaxe, not only on block break.</li>
+          <li><strong>Skins:</strong> Configured in <code>modules/pickaxe.yml</code> with custom materials, <code>CustomModelData</code>, permissions, and stackable currency multipliers.</li>
+        </ul>
+      </section>
+
+      <!-- ENCHANTMENTS -->
+      <section id="enchants" class="doc-section">
+        <h2 data-i18n="h_enchants">Enchantments</h2>
+        <p>Each enchantment has a dedicated YAML file in <code>plugins/InsanePrison/enchants/</code> controlling cost formulas, proc chance, max level, currency, and toggle behavior.</p>
+
+        <div class="tabs">
+          <button class="tab-btn active" data-efilter="all">All (22)</button>
+          <button class="tab-btn" data-efilter="passive">Passives (7)</button>
+          <button class="tab-btn" data-efilter="economy">Economy (7)</button>
+          <button class="tab-btn" data-efilter="destructive">Destructive &amp; Mythic (7)</button>
+          <button class="tab-btn" data-efilter="mythic">Mythic 3D (3)</button>
+          <button class="tab-btn" data-efilter="special">Special (1)</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>ID</th><th>Category</th><th>Behavior</th></tr></thead>
+            <tbody id="enchantRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- AUTOSELL -->
+      <section id="autosell" class="doc-section">
+        <h2 data-i18n="h_autosell">AutoSell &amp; SellAll</h2>
+        <p>Handles direct-mine selling, batched AOE wave sales, periodic inventory sweeps, and manual <code>/sellall</code> transactions without cluttering chat or dropping TPS.</p>
+
+        <ul class="clean-list">
+          <li><strong>Direct Toggle:</strong> <code>/autosell</code> (or <code>/as</code>) toggles AutoSell ON/OFF immediately without opening an inventory. Use <code>/autosell menu</code> (or <code>/as prices</code>) to open the 54-slot categorized Market Catalog GUI.</li>
+          <li><strong>Default-On, Revocable Permission:</strong> <code>insaneprison.autosell</code> defaults to <code>true</code>. Negate <code>-insaneprison.autosell</code> on your default group to restrict AutoSell to VIPs or ranks.</li>
+          <li><strong>Anti-Spam Summaries:</strong> Automatic sales accumulate and report every 15 seconds (configurable) with items sold, payout, multiplier, and live earnings/minute.</li>
+          <li><strong>Rank Boosters:</strong> Configure unlimited permission tiers in <code>modules/autosell.yml</code> (<code>HIGHEST</code> or <code>STACK</code> mode).</li>
+        </ul>
+      </section>
+
+      <!-- CURRENCIES & VAULT -->
+      <section id="economy" class="doc-section">
+        <h2 data-i18n="h_economy">Currencies &amp; Vault Economy</h2>
+        <p>Define unlimited currencies in <code>modules/currencies.yml</code>. Set <code>provider: "VAULT"</code> (default for <code>money</code>) to sync directly with EssentialsX/CMI, or <code>provider: "INTERNAL"</code> to use InsanePrison's SQLite economy.</p>
+
+        <div class="code-box">
+          <div class="code-bar"><span>plugins/InsanePrison/modules/currencies.yml</span><button class="copy-btn">Copy</button></div>
+<pre><span class="sy-k">currencies</span>:
+  <span class="sy-k">tokens</span>:
+    <span class="sy-k">display-name</span>: <span class="sy-s">"Token"</span>
+    <span class="sy-k">symbol</span>: <span class="sy-s">"⛃"</span>
+    <span class="sy-k">color</span>: <span class="sy-s">"&amp;#FFD166"</span>
+    <span class="sy-k">provider</span>: <span class="sy-s">"INTERNAL"</span>
+    <span class="sy-k">starting-balance</span>: <span class="sy-n">500</span>
+    <span class="sy-k">base-per-block</span>: <span class="sy-n">10.0</span>
+
+  <span class="sy-k">money</span>:
+    <span class="sy-k">display-name</span>: <span class="sy-s">"Dollar"</span>
+    <span class="sy-k">symbol</span>: <span class="sy-s">"$"</span>
+    <span class="sy-k">color</span>: <span class="sy-s">"&amp;#52B788"</span>
+    <span class="sy-c"># VAULT (default, auto-falls back to INTERNAL if Vault is missing) or INTERNAL</span>
+    <span class="sy-k">provider</span>: <span class="sy-s">"VAULT"</span>
+    <span class="sy-k">base-per-block</span>: <span class="sy-n">25.0</span>
+    <span class="sy-k">decimal</span>: <span class="sy-n">true</span></pre>
+        </div>
+      </section>
+
+      <!-- COMMANDS & PERMISSIONS -->
+      <section id="commands" class="doc-section">
+        <h2 data-i18n="h_commands">Commands &amp; Permissions</h2>
+
+        <h3>Player Commands</h3>
+        <div class="table-wrap">
+          <table data-filterable>
+            <thead><tr><th>Command</th><th>Aliases</th><th>Permission</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>/pickaxe</code></td><td><code>/pick</code>, <code>/enchants</code></td><td>—</td><td>Opens the 54-slot Omni-Pickaxe &amp; Enchants Hub</td></tr>
+              <tr><td><code>/pickaxe stats [player]</code></td><td><code>info</code></td><td>—</td><td>Shows pickaxe level, XP, blocks, skin, and enchants</td></tr>
+              <tr><td><code>/pickaxe toggle &lt;pref&gt;</code></td><td><code>pref</code></td><td>—</td><td>Toggles animations, sounds, particles, messages, or actionbar</td></tr>
+              <tr><td><code>/pickaxe toggleenchant &lt;id&gt;</code></td><td><code>te</code></td><td>—</td><td>Enables or pauses an enchantment on your pickaxe</td></tr>
+              <tr><td><code>/pickaxe skin [id]</code></td><td><code>skins</code></td><td>—</td><td>Lists or equips an unlocked pickaxe skin</td></tr>
+              <tr><td><code>/autosell</code></td><td><code>/as</code>, <code>/sellmenu</code></td><td><code>insaneprison.autosell</code></td><td>Toggles AutoSell ON/OFF directly (default: true)</td></tr>
+              <tr><td><code>/autosell menu</code></td><td><code>gui</code>, <code>prices</code></td><td>—</td><td>Opens the categorized 54-slot Market Catalog GUI</td></tr>
+              <tr><td><code>/autosell summary [on|off]</code></td><td><code>alerts</code></td><td>—</td><td>Toggles periodic AutoSell earnings summaries</td></tr>
+              <tr><td><code>/autosell stats</code></td><td><code>info</code></td><td>—</td><td>Shows session items sold, earned, rate/min, and multipliers</td></tr>
+              <tr><td><code>/sellall</code></td><td><code>/sa</code>, <code>/sell</code></td><td>—</td><td>Immediately sells all sellable items in inventory</td></tr>
+              <tr><td><code>/balance [player]</code></td><td><code>/bal</code>, <code>/tokens</code></td><td><code>insaneprison.balance.others</code></td><td>Shows all currency balances and active multipliers</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Staff &amp; QA Commands (<code>/insaneprison</code> | <code>/ip</code>)</h3>
+        <div class="table-wrap">
+          <table data-filterable>
+            <thead><tr><th>Command</th><th>Permission</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>/ip reload</code></td><td><code>insaneprison.admin.reload</code></td><td>Hot-reloads YAML configs, menus, Vault/PAPI hooks, and addons</td></tr>
+              <tr><td><code>/ip info</code></td><td><code>insaneprison.admin</code></td><td>Displays version, 3D renderer mode, enchant &amp; addon counts</td></tr>
+              <tr><td><code>/ip eco &lt;give|take|set|balance&gt; ...</code></td><td><code>insaneprison.admin.eco</code></td><td>Modifies any Internal or Vault-backed currency</td></tr>
+              <tr><td><code>/ip multiplier &lt;set|remove|global&gt; ...</code></td><td><code>insaneprison.admin.multiplier</code></td><td>Manages personal and server-wide multipliers</td></tr>
+              <tr><td><code>/ip pickaxe &lt;give|setlevel|addxp|setenchant|setskin|reset&gt; ...</code></td><td><code>insaneprison.admin.pickaxe</code></td><td>Full staff management of player pickaxes</td></tr>
+              <tr><td><code>/ip autosell &lt;setprice|toggle|forcesell|info&gt; ...</code></td><td><code>insaneprison.admin.autosell</code></td><td>Edits sell prices in-game (persists to YAML), toggles, or force-sells</td></tr>
+              <tr><td><code>/ip debug testenchant &lt;id&gt; [player]</code></td><td><code>insaneprison.admin.debug</code></td><td>Force-triggers any enchantment for testing or showcase</td></tr>
+              <tr><td><code>/ip debug killanimations</code></td><td><code>insaneprison.admin.debug</code></td><td>Emergency cleanup of all active 3D animations</td></tr>
+              <tr><td><code>/ip debug inspect &lt;player&gt;</code></td><td><code>insaneprison.admin.debug</code></td><td>Dumps cached profile, balances, and pickaxe state</td></tr>
+              <tr><td><code>/ip debug save &lt;player|all&gt;</code></td><td><code>insaneprison.admin.debug</code></td><td>Forces immediate SQLite persistence</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PLACEHOLDERAPI -->
+      <section id="placeholders" class="doc-section">
+        <h2 data-i18n="h_papi">PlaceholderAPI</h2>
+        <p>Click any placeholder to copy it. Expansions hot-refresh cleanly on <code>/ip reload</code> without restarting the server.</p>
+
+        <div class="table-wrap">
+          <table data-filterable>
+            <thead><tr><th>Placeholder</th><th>Output</th></tr></thead>
+            <tbody>
+              <tr><td><code class="copy-pill">%insaneprison_tokens%</code></td><td>Formatted Tokens balance with color &amp; symbol</td></tr>
+              <tr><td><code class="copy-pill">%insaneprison_money%</code></td><td>Formatted Money balance (Vault or Internal)</td></tr>
+              <tr><td><code class="copy-pill">%insaneprison_gems%</code></td><td>Formatted Gems balance</td></tr>
+              <tr><td><code class="copy-pill">%insaneprison_balance_&lt;currency&gt;%</code></td><td>Formatted balance for any configured currency</td></tr>
+              <tr><td><code class="copy-pill">%insaneprison_balance_raw_&lt;currency&gt;%</code></td><td>Short numeric balance (e.g. <code>24.8M</code>)</td></tr>
+              <tr><td><code class="copy-pill">%insaneprison_blocks%</code></td><td>Total lifetime blocks mined</td></tr>
+              <tr><td><code class="copy-pill">%insaneprison_pickaxe_level%</code></td><td>Omni-Pickaxe level</td></tr>
+              <tr><td><code class="copy-pill">%insaneprison_pickaxe_prestige%</code></td><td>Omni-Pickaxe prestige</td></tr>
+              <tr><td><code class="copy-pill">%insaneprison_pickaxe_xp_percent%</code></td><td>XP progression percentage</td></tr>
+              <tr><td><code class="copy-pill">%insaneprison_pickaxe_skin%</code></td><td>Active skin display name</td></tr>
+              <tr><td><code class="copy-pill">%insaneprison_multiplier_&lt;target&gt;%</code></td><td>Effective stacked multiplier (e.g. <code>2.50x</code>)</td></tr>
+              <tr><td><code class="copy-pill">%insaneprison_autosell_status%</code></td><td>Colored <code>ON</code> / <code>OFF</code> status</td></tr>
+              <tr><td><code class="copy-pill">%insaneprison_autosell_enabled%</code></td><td><code>true</code> or <code>false</code></td></tr>
+              <tr><td><code class="copy-pill">%insaneprison_autosell_earned%</code></td><td>Formatted session AutoSell earnings</td></tr>
+              <tr><td><code class="copy-pill">%insaneprison_autosell_sold%</code></td><td>Short-formatted session items sold</td></tr>
+              <tr><td><code class="copy-pill">%insaneprison_sell_multiplier%</code></td><td>Total effective sell multiplier (including rank boosters)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CONFIG FILES -->
+      <section id="configs" class="doc-section">
+        <h2 data-i18n="h_configs">Configuration Files</h2>
+        <div class="tabs">
+          <button class="tab-btn active" data-ctab="tree">Directory Tree</button>
+          <button class="tab-btn" data-ctab="autosell">modules/autosell.yml</button>
+          <button class="tab-btn" data-ctab="menu">menus/autosell.yml</button>
+        </div>
+
+        <div data-cpanel="tree" class="code-box">
+          <div class="code-bar"><span>plugins/InsanePrison/</span><button class="copy-btn">Copy</button></div>
+<pre>plugins/InsanePrison/
+├── config.yml
+├── messages/
+│   ├── en_US.yml
+│   └── es_ES.yml
+├── menus/
+│   ├── pickaxe-main.yml
+│   └── autosell.yml
+├── modules/
+│   ├── currencies.yml
+│   ├── pickaxe.yml
+│   ├── autosell.yml
+│   └── animations.yml
+├── enchants/            <span class="sy-c"># 22 individual enchant configs</span>
+└── data/
+    └── insaneprison.db  <span class="sy-c"># Async SQLite (WAL mode)</span></pre>
+        </div>
+
+        <div data-cpanel="autosell" class="code-box" style="display:none;">
+          <div class="code-bar"><span>plugins/InsanePrison/modules/autosell.yml</span><button class="copy-btn">Copy</button></div>
+<pre><span class="sy-k">enabled</span>: <span class="sy-n">true</span>
+<span class="sy-k">currency</span>: <span class="sy-s">"money"</span>
+<span class="sy-k">require-permission</span>: <span class="sy-n">true</span>
+<span class="sy-k">permission</span>: <span class="sy-s">"insaneprison.autosell"</span>
+<span class="sy-k">apply-fortune-to-sell-quantity</span>: <span class="sy-n">true</span>
+<span class="sy-k">interval-sweep-seconds</span>: <span class="sy-n">3</span>
+
+<span class="sy-k">permission-boosters</span>:
+  <span class="sy-k">mode</span>: <span class="sy-s">"HIGHEST"</span>
+  <span class="sy-k">tiers</span>:
+    <span class="sy-k">vip</span>:   { <span class="sy-k">permission</span>: <span class="sy-s">"insaneprison.sellboost.vip"</span>,   <span class="sy-k">multiplier</span>: <span class="sy-n">1.25</span> }
+    <span class="sy-k">mvp</span>:   { <span class="sy-k">permission</span>: <span class="sy-s">"insaneprison.sellboost.mvp"</span>,   <span class="sy-k">multiplier</span>: <span class="sy-n">1.50</span> }
+    <span class="sy-k">legend</span>:{ <span class="sy-k">permission</span>: <span class="sy-s">"insaneprison.sellboost.legend"</span>,<span class="sy-k">multiplier</span>: <span class="sy-n">3.00</span> }</pre>
+        </div>
+
+        <div data-cpanel="menu" class="code-box" style="display:none;">
+          <div class="code-bar"><span>plugins/InsanePrison/menus/autosell.yml</span><button class="copy-btn">Copy</button></div>
+<pre><span class="sy-k">title</span>: <span class="sy-s">"&lt;gradient:#52B788:#00E5FF&gt;&amp;lᴀᴜᴛᴏsᴇʟʟ &amp; ᴍᴀʀᴋᴇᴛ ᴄᴀᴛᴀʟᴏɢ&lt;/gradient&gt;"</span>
+<span class="sy-k">rows</span>: <span class="sy-n">6</span>
+<span class="sy-c"># All category filter tabs (slots 9, 18, 27, 36), header cards (2, 4, 6),</span>
+<span class="sy-c"># 28-slot catalog item lores, and bottom control dock are configurable here.</span></pre>
+        </div>
+      </section>
+
+      <!-- DEVELOPER API -->
+      <section id="api" class="doc-section">
+        <h2 data-i18n="h_api">Developer API &amp; Addons</h2>
+        <p>Depend on <code>insaneprison-api</code> to access services, register custom enchantments/currencies/subcommands, or intercept cancellable Bukkit events.</p>
+
+        <div class="code-box">
+          <div class="code-bar"><span>PlayerSellEvent &amp; AutoSellService Example</span><button class="copy-btn">Copy</button></div>
+<pre>import dev.mrdriz.insaneprison.api.InsanePrisonAPI;
+import dev.mrdriz.insaneprison.api.autosell.AutoSellService;
+import dev.mrdriz.insaneprison.api.event.PlayerSellEvent;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+
+public final class GangSellHook implements Listener {
+
+    @EventHandler
+    public void onSell(PlayerSellEvent event) {
+        <span class="sy-c">// Apply a +15% gang bonus before Vault/Internal deposit</span>
+        event.setFinalAmount(event.getFinalAmount() * <span class="sy-n">1.15</span>);
+    }
+
+    public boolean isAutoSellActive(java.util.UUID uuid) {
+        AutoSellService service = InsanePrisonAPI.get().getAutoSellService();
+        return service.isAutoSellEnabled(uuid);
+    }
+}</pre>
+        </div>
+
+        <div class="code-box">
+          <div class="code-bar"><span>Custom Mine Region Guard &amp; Subcommand Registration</span><button class="copy-btn">Copy</button></div>
+<pre>InsanePrisonAPI api = InsanePrisonAPI.get();
+
+<span class="sy-c">// Keep all AOE blasts strictly inside your custom Mines plugin</span>
+api.getBlockBreakerService().registerRegionGuard((player, origin, target) ->
+    MyMines.isSameMine(origin, target)
+);
+
+<span class="sy-c">// Inject a custom subcommand into /pickaxe</span>
+api.getCommandRegistry().registerSubCommand(<span class="sy-s">"pickaxe"</span>, mySubCommand);</pre>
+        </div>
+      </section>
+
+      <!-- MEDIA SHOWCASE -->
+      <section id="media" class="doc-section">
+        <h2 data-i18n="h_media">Screenshots &amp; Clips</h2>
+        <p>Drop screenshots or short muted MP4 clips into <code>website/media/</code> using the filenames below and they render automatically.</p>
+
+        <div class="media-grid">
+          <div class="media-item">
+            <div class="media-stage" data-media-src="media/Leviathan.mp4" data-media-type="video">
+              <div class="media-slot-label">Abyssal Leviathan (170-part 3D rig)</div>
+              <div class="media-slot-name">media/Leviathan.mp4</div>
+            </div>
+            <div class="media-cap"><strong>Abyssal Leviathan</strong><span>7-Act 11.5s sculpted sea-dragon &amp; tidal crater</span></div>
+          </div>
+
+          <div class="media-item">
+            <div class="media-stage" data-media-src="media/Orbital.mp4" data-media-type="video">
+              <div class="media-slot-label">Aegis Orbital Cannon (110-part rig)</div>
+              <div class="media-slot-name">media/Orbital.mp4</div>
+            </div>
+            <div class="media-cap"><strong>Aegis Orbital Cannon</strong><span>7-Act 11.0s orbital satellite &amp; ion barrage</span></div>
+          </div>
+
+          <div class="media-item">
+            <div class="media-stage" data-media-src="media/Nova.mp4" data-media-type="video">
+              <div class="media-slot-label">Nova Burst (95-part rig)</div>
+              <div class="media-slot-name">media/Nova.mp4</div>
+            </div>
+            <div class="media-cap"><strong>Nova Burst</strong><span>6-Act 7.5s solar supernova &amp; 4 obelisks</span></div>
+          </div>
+
+          <div class="media-item">
+            <div class="media-stage" data-media-src="media/pickaxe-hub.png" data-media-type="image" data-media-alt="Pickaxe Hub">
+              <div class="media-slot-label">Omni-Pickaxe Hub GUI</div>
+              <div class="media-slot-name">media/pickaxe-hub.png</div>
+            </div>
+            <div class="media-cap"><strong>/pickaxe Hub</strong><span>54-slot 4-category layout &amp; bulk upgrades</span></div>
+          </div>
+
+          <div class="media-item">
+            <div class="media-stage" data-media-src="media/autosell-menu.png" data-media-type="image" data-media-alt="AutoSell Menu">
+              <div class="media-slot-label">AutoSell Market Catalog GUI</div>
+              <div class="media-slot-name">media/autosell-menu.png</div>
+            </div>
+            <div class="media-cap"><strong>/autosell menu</strong><span>4 tier filters, live payout preview &amp; SellAll</span></div>
+          </div>
+
+          <div class="media-item">
+            <div class="media-stage" data-media-src="media/scoreboard-actionbar.png" data-media-type="image" data-media-alt="HUD">
+              <div class="media-slot-label">In-Game HUD &amp; Placeholders</div>
+              <div class="media-slot-name">media/scoreboard-actionbar.png</div>
+            </div>
+            <div class="media-cap"><strong>HUD &amp; Scoreboard</strong><span>Pickaxe lore, AutoSell ActionBar &amp; PAPI</span></div>
+          </div>
+        </div>
+
+        <footer>
+          <span>InsanePrison &mdash; Developed by <strong>MrDriz_</strong></span>
+          <span>Support: <a href="https://discord.com/invite/b9wjUf9HTH" target="_blank" rel="noopener">discord.com/invite/b9wjUf9HTH</a></span>
+        </footer>
+      </section>
+    </main>
+
+    <!-- Right On-This-Page TOC -->
+    <aside class="toc">
+      <div class="toc-title">On this page</div>
+      <ul class="toc-list">
+        <li><a class="active" href="#overview">Overview</a></li>
+        <li><a href="#installation">Installation</a></li>
+        <li><a href="#pickaxe">Omni-Pickaxe &amp; Skins</a></li>
+        <li><a href="#enchants">Enchantments</a></li>
+        <li><a href="#autosell">AutoSell &amp; SellAll</a></li>
+        <li><a href="#economy">Currencies &amp; Vault</a></li>
+        <li><a href="#commands">Commands &amp; Permissions</a></li>
+        <li><a href="#placeholders">PlaceholderAPI</a></li>
+        <li><a href="#configs">Configuration Files</a></li>
+        <li><a href="#api">Developer API</a></li>
+        <li><a href="#media">Screenshots &amp; Clips</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
